@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ironman-play.vercel.app/sitemap.xml
