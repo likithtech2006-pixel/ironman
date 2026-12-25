@@ -1,0 +1,62 @@
+@font-face{font-family:Anton;src:url(../fonts/anton.woff2)}
+@font-face{font-family:Mona;src:url(../fonts/mona-sans.woff2)}
+*{box-sizing:border-box}
+:root{--tone:#65fff7;--ink:#101a25;color:#fff;background:var(--ink);font:16px Mona,Arial,sans-serif}
+body{margin:0;overflow:hidden}
+[hidden]{display:none!important}
+button,select{font:inherit;font-weight:650;background:#15202de8;color:inherit;border:1px solid #ffffff40;border-radius:8px;padding:12px 16px;cursor:pointer}
+button:hover,button:focus-visible,select:focus{border-color:var(--tone)}
+button:disabled{opacity:.5}
+a{color:var(--tone)}
+#view,#hud,#panel{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+#panel{background:linear-gradient(90deg,#08111bf7,#0e1a27eb 32%,#0b17252e 75%);overflow:auto;touch-action:pan-y}
+#sheet{width:min(100%,600px);padding:clamp(24px,4.8vw,78px);min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.bar,#row,.pilot{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.pilot{justify-content:flex-start;margin-top:clamp(28px,6vh,90px);font-size:19px;font-weight:650}
+small,label{display:block;color:var(--tone);font:bold 11px/1.6 Mona,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+h1{font:normal clamp(54px,8.1vw,125px)/1.15 Anton,Impact,sans-serif;text-transform:uppercase;margin:18px 0 30px;letter-spacing:-.02em}
+select{width:100%;margin-top:6px;font-size:19px}
+p{font-size:16px;line-height:1.5;color:#e7ecf1;min-height:3em}
+#launch{flex:1;background:var(--tone);color:#07141b;padding:16px 20px;font-size:18px}
+#checkpoint{width:100%;margin-top:10px}
+details{margin-top:20px}
+summary{cursor:pointer;padding:10px 0}
+#controls{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;color:#e5e8e9;font-size:14px}
+#controls b{color:var(--tone)}
+#hud{pointer-events:none;text-shadow:0 1px 4px #122;user-select:none}
+#hud button,#stick{pointer-events:auto;touch-action:none}
+#pause{position:absolute;right:22px;top:22px}
+.status,.meters,#tip{position:absolute;padding:16px 20px;background:#071524dc;border-radius:12px;backdrop-filter:blur(10px)}
+.status{top:22px;left:22px;border-left:3px solid var(--tone);max-width:calc(100% - 168px)}
+.status strong{display:block;margin:5px 0;font-size:18px}
+#timer,#tip{font-size:13px}
+.meters{left:22px;bottom:22px;width:196px}
+.meters small{margin-top:8px}
+progress{display:block;width:100%;height:8px;accent-color:var(--tone)}
+#tip,#alert{left:50%;transform:translateX(-50%);text-align:center}
+#tip{bottom:22px;padding:12px 20px;max-width:46%;line-height:1.4}
+#alert{position:absolute;top:22%;font:22px Anton,sans-serif;color:#ffebaa}
+#distance{position:absolute;font-size:13px;font-weight:bold;background:#081624ba;padding:5px 9px;color:var(--tone);border-radius:5px;transform:translate(-50%,-50%)}
+#aim{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font:24px Arial}
+#radar{position:absolute;width:132px;height:132px;right:22px;bottom:22px;border-radius:50%;border:1px solid #ffffff8f;background:#071524dc}
+#touch{display:none}
+@media(pointer:coarse){
+ #touch{display:block}
+ #tip,#radar{display:none}
+ #stick{position:absolute;bottom:36px;left:35px;width:115px;height:115px;border-radius:50%;border:2px solid #ffffffaa;background:#15202d66;display:grid;place-items:center}
+ #stick i{width:46px;height:46px;border-radius:100%;background:#fffe}
+ #buttons{position:absolute;right:14px;bottom:18px;width:48%;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+ #buttons button{padding:11px 10px;font-size:13px}
+ .meters{bottom:172px;left:14px;width:140px;padding:10px;font-size:11px}
+ .meters small{margin-top:2px;font-size:9px}
+}
+@media(max-width:680px),(max-height:500px){
+ #sheet{max-width:450px;padding:24px;background:#0e1929bb}
+ h1{font-size:49px;margin:12px 0}
+ #pause,.status{top:12px;padding:10px;font-size:12px}
+ #pause{right:10px}.status{left:10px;max-width:calc(100% - 110px)}
+ .status strong{font-size:14px}
+ #timer,.status small{font-size:10px}#tip{display:none}
+}
+@media(max-height:460px){.meters{left:auto;right:12px;bottom:auto;top:58px}.pilot{margin-top:14px}}
+#loadbar{height:12px}#fps{position:absolute;bottom:2px;right:8px;font:11px monospace}
